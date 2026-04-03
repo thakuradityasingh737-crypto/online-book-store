@@ -1,0 +1,318 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base page</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/splide.min.css' %}">
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!--Navbar start-->
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'imgs/vidya.jpg' %}"
+                                alt=""></a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+                                style="width: 500px;" />
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </form>
+                        {% if userid %}
+                        <div class="dropdown">
+                            <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                {{userid|truncatechars:20|upper}}
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'userprofile' %}">Profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'viewcart' %}">Cart</a></li>
+                                <li><a class="dropdown-item" href="{% url 'userorders' %}">Orders</a></li>
+                                <li><a class="dropdown-item" href="{% url 'userdash' %}">User Dashboard</a></li>
+                                <li><a class="dropdown-item" href="{% url 'userlogout' %}">Logout</a></li>
+                            </ul>
+                        </div>
+                        {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                        {% endif %}
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="row bg-danger p-2">
+            <div class="col-sm-6 mx-auto ">
+                <ul class="navbar-nav d-flex flex-row gap-5 text-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'register' %}">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'userprofile' %}">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'viewcart' %}">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'userorders' %}">Orders</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!--Navbar end-->
+
+        {% block main %}
+        {% endblock %}
+
+        <!-- footer start -->
+        <!-- Footer -->
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <footer class="text-center text-lg-start mx-0 text-muted bg-success">
+                    <!-- Section: Social media -->
+                    <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+                        <!-- Left -->
+                        <div class="me-5 d-none d-lg-block">
+                            <span>Get connected with us on social networks:</span>
+                        </div>
+                        <!-- Left -->
+
+                        <!-- Right -->
+                        <div>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-google"></i>
+                            </a>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="" class="me-4 text-reset">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                        <!-- Right -->
+                    </section>
+                    <!-- Section: Social media -->
+
+                    <!-- Section: Links  -->
+                    <section class="">
+                        <div class="container text-center text-md-start mt-5">
+                            <!-- Grid row -->
+                            <div class="row mt-3">
+                                <!-- Grid column -->
+                                <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                                    <!-- Content -->
+                                    <h6 class="text-uppercase fw-bold mb-4">
+                                        <i class="fas fa-gem me-3"></i>Company name
+                                    </h6>
+                                    <p>
+                                        Here you can use rows and columns to organize your footer content. Lorem ipsum
+                                        dolor sit amet, consectetur adipisicing elit.
+                                    </p>
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                                    <!-- Links -->
+                                    <h6 class="text-uppercase fw-bold mb-4">
+                                        Countries
+                                    </h6>
+                                    <p>
+                                        <a href="#!" class="text-reset text-decoration-none">India</a>
+                                    </p>
+                                    <p>
+                                        <a href="#!" class="text-reset text-decoration-none">Russia</a>
+                                    </p>
+                                    <p>
+                                        <a href="" class="text-decoration-none text-reset">Australia</a>
+                                    </p>
+                                    <p>
+                                        <a href="#!" class="text-reset text-decoration-none">England</a>
+                                    </p>
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                                    <!-- Links -->
+                                    <h6 class="text-uppercase fw-bold mb-4">
+                                        Useful links
+                                    </h6>
+                                    <p>
+                                        <a href="{% url 'userdash' %}" class="text-reset text-decoration-none">User
+                                            Dashboard</a>
+                                    </p>
+                                    <p>
+                                        <a href="{% url 'viewcart' %}" class="text-reset text-decoration-none">Cart</a>
+                                    </p>
+                                    <p>
+                                        <a href="{% url 'userorders' %}"
+                                            class="text-reset text-decoration-none">Orders</a>
+                                    </p>
+                                    <p>
+                                        <a href="{% url 'contact' %}" class="text-reset text-decoration-none">Help</a>
+                                    </p>
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                                    <!-- Links -->
+                                    <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+                                    <p><i class="fas fa-home me-3"></i>123-LDA Lucknow Uttar Praadesh</p>
+                                    <p>
+                                        <i class="fas fa-envelope me-3"></i>
+                                        <a href=""
+                                            class="text-reset text-decoration-none">thakuradityasingh737@gmail.com</a>
+                                    </p>
+                                    <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
+                                    <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
+                                </div>
+                                <!-- Grid column -->
+                            </div>
+                            <!-- Grid row -->
+                        </div>
+                    </section>
+                    <!-- Section: Links  -->
+
+                    <!-- Copyright -->
+                    <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+                        © 2021 Copyright:
+                        <a class="text-reset fw-bold" href="https://mdbootstrap.com/">MDBootstrap.com</a>
+                    </div>
+                    <!-- Copyright -->
+                </footer>
+            </div>
+        </div>
+        <!-- Footer -->
+        <!-- footer end -->
+    </div>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+
+
+    <script src="{% static 'js/splide.min.js' %}"></script>
+    <script>
+        var splide = new Splide('.splide', {
+            type: 'loop',
+            perPage: 4,
+            perMove: 1,
+            breakpoints: {
+                1000: {
+                    perpage: 3
+                },
+                640: {
+                    perpage: 2
+                },
+                400: {
+                    perpage: 1
+                }
+            }
+        });
+
+        splide.mount();
+    </script>
+    <script>
+        new Splide('#book-slider', {
+            type: 'loop',
+            perPage: 4,
+            perMove: 1,
+            gap: '1rem',
+            autoplay: true,
+            interval: 2500,
+            breakpoints: {
+                768: { perPage: 1 },
+                992: { perPage: 2 },
+            }
+        }).mount();
+    </script>
+    <script>
+        new Splide('#testimonial-slider', {
+            type: 'loop',
+            perPage: 4,
+            perMove: 1,
+            gap: '1rem',
+            autoplay: true,
+            interval: 2500,
+            pauseOnHover: true,
+            breakpoints: {
+                992: { perPage: 2 },
+                576: { perPage: 1 }
+            }
+        }).mount();
+    </script>
+    <script>
+        new Splide('#blog-slider', {
+            type: 'loop',
+            perPage: 3,
+            perMove: 1,
+            gap: '1rem',
+            autoplay: true,
+            interval: 2500,
+            pauseOnHover: true,
+            breakpoints: {
+                992: { perPage: 2 },
+                576: { perPage: 1 }
+            }
+        }).mount();
+    </script>
+
+
+
+    <script src="{% static 'admin/assets/js/plugins/sweetalert2.all.min.js' %}"></script>
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+        Toast.fire({
+            icon: '{{message.tags}}',
+            title: '{{message}}'
+        });
+    </script>
+    {% endfor %}
+    {% endif %}
+</body>
+
+</html>

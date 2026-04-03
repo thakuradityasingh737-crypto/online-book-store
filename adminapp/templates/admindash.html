@@ -1,0 +1,64 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+<div class="row bg-success">
+    <div class="col-sm-12">
+        <h1 class="text-center">Admin Dashboard</h1>
+    </div>
+</div>
+<div class="row bg-success">
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+                <i class="ti ti-users"></i>
+            </h1>
+            <h5>Total User</h5>
+            <h2>{{user_count}}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+                <i class="ti ti-color-swatch"></i>
+            </h1>
+            <h5>Total Category</h5>
+            <h2>{{cat_count}}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+                <i class="ti ti-book"></i>
+            </h1>
+            <h5>Total Book</h5>
+            <h2>{{book_count}}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+                <i class="ti ti-users"></i>
+            </h1>
+            <h5>Total Order</h5>
+            <h2>{{order_count}}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+                &#8377
+            </h1>
+            <h5>Total Revenue</h5>
+            <h2>{{total_revenue}}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-5 shadow text-center bg-primary border border-success">
+            <h1>
+               <i class="fa-solid fa-address-book"></i>
+            </h1>
+            <h5>Enquiry</h5>
+            <h2>{{enqs_count}}</h2>
+        </div>
+    </div>
+</div>
+{% endblock %}

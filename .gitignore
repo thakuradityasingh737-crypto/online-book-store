@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.env/
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+media/
+
+# Static files (optional)
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Mac / Windows
+.DS_Store
+Thumbs.db
+
+# PyCharm
+*.iml
+
+# Test / coverage
+.coverage
+htmlcov/
+.tox/
+
+# Migrations (optional - sometimes keep them)
+# */migrations/*
+# !*/migrations/__init__.py

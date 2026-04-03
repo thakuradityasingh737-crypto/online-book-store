@@ -1,0 +1,41 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+<div class="row">
+    <div class="col-sm-12">
+        <h1>View Book</h1>
+        <table class="table table-striped">
+            <tr>
+                <th>S.No</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Original Price</th>
+                <th>Price</th>
+                <th>Published_date</th>
+                <th>Language</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+            {% for b in book %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{b.author}}</td>
+                <td>{{b.category}}</td>
+                <td>{{b.description}}</td>
+                <td>{{b.original_price}}</td>
+                <td>{{b.price}}</td>
+                <td>{{b.published_date}}</td>
+                <td>{{b.language}}</td>
+                <td>{{b.stock}}</td>
+                <td>
+                    <a href="{% url 'editbook' b.id %}" class="btn btn-primary m-1">Edit</a>
+                    <a href="{% url 'deletebook' b.id %}"
+                        onclick="return confirm('Are you sure you want to delete this book?');"
+                        class="btn btn-danger m-1">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

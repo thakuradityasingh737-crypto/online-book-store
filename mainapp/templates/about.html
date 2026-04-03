@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+
+<div class="row my-5">
+    <div class="col-sm-6 text-center my-auto">
+        <img src="{% static 'imgs/virat.jpg' %}" alt="" class="img-fluid rounded shadow" style="height: 400px;">
+    </div>
+
+    <div class="col-sm-6 my-auto">
+        <h4 class="fw-bold">Our Story</h4>
+        <hr>
+        <p style="text-align: justify;">
+            Founded in 2010, our online bookstore began as a small passion project between friends who shared
+            a love for literature. What started as a modest collection of curated titles has grown into one of
+            the most beloved destinations for book lovers worldwide.
+        </p>
+
+        <h4 class="fw-bold">Our Mission</h4>
+        <hr>
+        <p style="text-align: justify;">
+            We believe in the transformative power of books. Our mission is to connect readers with stories
+            that inspire, educate, and entertain, while supporting authors and publishers who create these
+            wonderful works.
+        </p>
+
+        <h4 class="fw-bold">Why Choose Us?</h4>
+        <hr>
+        <p style="text-align: justify;">Explore what sets us apart:</p>
+
+        <ul style="text-align: justify;">
+            <li>Carefully curated selection of over 100,000 titles.</li>
+            <li>Competitive prices and regular promotions.</li>
+            <li>Fast and reliable worldwide shipping.</li>
+            <li>Expert recommendations from our book-loving staff.</li>
+            <li>Eco-friendly packaging options.</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

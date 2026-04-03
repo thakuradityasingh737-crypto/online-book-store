@@ -1,0 +1,29 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block main %}
+<div class="row ">
+    <div class="col-sm-10 mx-auto">
+        <div class="row my-5">
+            <div class="col-sm-6 ">
+                <p>
+                <h2><b>{{book.title}}</b></h2>
+                <h4><small><b>Author Name</b> : {{book.author}}</small></h4>
+                <h4><small><b>Category</b> : {{book.category}}</small></h4>
+                <h4><small><b>Description</b> : {{book.description}}</small></h4>
+                <h4><small><b>Original Price</b> :&#8377 {{book.original_price}}</small></h4>
+                <h4><small><b>Price</b> :&#8377 {{book.price}}</small></h4>
+                <h4><small><b>Published Date</b> : {{book.published_date}}</small></h4>
+                <h4><small><b>Language</b> : {{book.language}}</small></h4>
+                <h4><small><b>Stock</b> : {{book.stock}}</small></h4>
+                <h4><b>Qty</b> : <input type="number" class="" style="width: 100px;"></h4>
+                </p>
+                <a href="{% url 'viewcart' %}" class="btn btn-primary m-3">Add To Cart</a>
+                <a href="{% url 'payment_success' %}" class="btn btn-primary">Buy Now</a>
+            </div>
+            <div class="col-sm-6 ">
+                <img src="{{book.cover_image.url}}" alt="" class="img-fluid rounded" style="height: 600px;">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
